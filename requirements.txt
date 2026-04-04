@@ -3,3 +3,4 @@ fpdf
 matplotlib
 pytest
 pytest-cov
+python-dotenv
