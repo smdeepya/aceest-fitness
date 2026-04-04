@@ -3,9 +3,12 @@ pipeline {
 
     stages {
 
-        stage('Clone Repository') {
+        stage('Checkout') {
             steps {
-                git 'https://github.com/smdeepya/aceest-fitness.git'
+                checkout([$class: 'GitSCM',
+                    branches: [[name: '*/main']],
+                    userRemoteConfigs: [[url: 'https://github.com/smdeepya/aceest-fitness.git']]
+                ])
             }
         }
 
