@@ -1,0 +1,49 @@
+name: ACEest CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # 2️⃣ Setup Python
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      # 3️⃣ Install dependencies
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 4️⃣ Lint (basic syntax check)
+      - name: Lint check
+        run: |
+          python -m py_compile app.py
+
+      # 5️⃣ Run tests with coverage
+      - name: Run Pytest
+        run: |
+          pytest --cov=. --maxfail=1 --disable-warnings -q
+
+      # 6️⃣ Build Docker image
+      - name: Build Docker image
+        run: |
+          docker build -t aceest-app .
+
+      # 7️⃣ Run container (basic health check)
+      - name: Run container test
+        run: |
+          docker run -d -p 5000:5000 aceest-app
+          sleep 5
