@@ -36,3 +36,7 @@ def add_workout():
     conn.close()
 
     return jsonify({"message": "Workout added"})
+
+@app.route("/workout/<name>")
+def workout(name):
+    return {"workout_plan": f"{name} should do 30 mins cardio"}
